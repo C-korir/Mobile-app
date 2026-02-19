@@ -2,11 +2,13 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    // Kotlin serialization for @Serializable support
+    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.23"
 }
 
 // 2. ANDROID BLOCK
 android {
-    namespace = "com.example.zu" // Make sure this matches your package name
+    namespace = "com.example.zu"
     compileSdk = 34
 
     defaultConfig {
@@ -58,6 +60,9 @@ dependencies {
     implementation("com.github.kittinunf.fuel:fuel:2.3.1")
     implementation("com.github.kittinunf.fuel:fuel-coroutines:2.3.1")
     implementation("com.github.kittinunf.fuel:fuel-json:2.3.1")
+
+    // Kotlin serialization (used by supabase models and our data classes)
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
 
     // Supabase for database
     implementation("io.supabase.kt:gotrue-kt:2.2.0")

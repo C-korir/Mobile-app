@@ -1,72 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="ABC House"
-    android:textSize="40sp"
-    android:textStyle="bold"
-    android:textAlignment="center"
-    android:layout_marginTop="100dp"
-    android:id="@+id/title"
-/>
+    android:orientation="vertical"
+    android:padding="16dp">
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="PAY HERE"
-        android:textSize="30sp"
+        android:text="Tenant Payment"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:textAlignment="center"
-        android:id="@+id/sub"
-        android:layout_below="@+id/title"
-        />
-<EditText
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:hint="Name"
-    android:textSize="30sp"
-    android:layout_marginLeft="30dp"
-    android:id="@+id/user"
-    android:layout_below="@id/sub"
-    android:inputType="text"
-    android:paddingLeft="70dp"
-    />
-<EditText
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:hint="Email"
-    android:textSize="30sp"
-    android:inputType="textEmailAddress"
-    android:id="@+id/email"
-    android:layout_below="@id/user"
-    android:layout_marginLeft="30dp"
-    android:paddingLeft="70dp"
-    />
-<EditText
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:hint="Number"
-    android:textSize="30sp"
-    android:inputType="textPassword"
-    android:id="@+id/password"
-    android:layout_below="@id/email"
-    android:layout_marginLeft="30dp"
-    android:paddingLeft="70dp"
-    />
-<Button
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="Pay"
-    android:textSize="30sp"
-    android:id="@+id/register"
-    android:layout_below="@id/password"
-    />
-    
-</RelativeLayout>
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Full Name"
+        android:inputType="textPersonName"/>
+
+    <EditText
+        android:id="@+id/etPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Phone Number (e.g., 0712345678)"
+        android:inputType="phone"
+        android:layout_marginTop="8dp"/>
+
+    <EditText
+        android:id="@+id/etRoomNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Room Number (optional)"
+        android:inputType="text"
+        android:layout_marginTop="8dp"/>
+
+    <EditText
+        android:id="@+id/etAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Amount (KES)"
+        android:inputType="number"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/btnPay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pay with M-PESA"
+        android:layout_marginTop="16dp"/>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Recent Payments"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+</LinearLayout>
